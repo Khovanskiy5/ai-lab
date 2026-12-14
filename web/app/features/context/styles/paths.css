@@ -1,0 +1,83 @@
+@layer components {
+    .charts {
+        align-items: center;
+        margin-block-start: var(--space-14, 0.875rem);
+    }
+
+    svg {
+        display: block;
+        inline-size: 100%;
+        cursor: crosshair;
+    }
+
+    text {
+        font-size: var(--font-size-15, 0.9375rem);
+        text-shadow: 0 0 0.25rem var(--color-paper, Canvas);
+        fill: var(--color-ink, CanvasText);
+    }
+
+    .axis,
+    .cursor {
+        fill: none;
+        stroke: var(--color-edge, GrayText);
+        vector-effect: non-scaling-stroke;
+    }
+
+    .cursor {
+        stroke: var(--color-muted, GrayText);
+    }
+
+    .a {
+        --color-series: var(--color-series-a, Highlight);
+    }
+
+    .b {
+        --color-series: var(--color-series-b, LinkText);
+    }
+
+    .line {
+        fill: none;
+        stroke: var(--color-series, currentcolor);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .line.b {
+        stroke-dasharray: 6 5;
+    }
+
+    .dot {
+        fill: var(--color-series, currentcolor);
+        stroke: var(--color-paper, Canvas);
+        stroke-width: 2;
+    }
+
+    .key::before {
+        inline-size: 1.5rem;
+        content: "";
+        border-block-start: 2px solid var(--color-series, currentcolor);
+    }
+
+    .key.b::before {
+        border-block-start-style: dashed;
+    }
+
+    @media (forced-colors: active), print {
+        .line,
+        .axis,
+        .cursor {
+            stroke: currentcolor;
+        }
+
+        .dot,
+        text {
+            fill: currentcolor;
+        }
+
+        .key::before {
+            border-color: currentcolor;
+        }
+    }
+}

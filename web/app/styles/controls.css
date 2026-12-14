@@ -1,0 +1,200 @@
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: var(--font-body, system-ui, sans-serif);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.5;
+        color: var(--color-ink, CanvasText);
+        overflow-wrap: anywhere;
+        background: var(--color-paper, Canvas);
+    }
+
+    code,
+    kbd,
+    pre {
+        font-family: var(--font-mono, monospace);
+    }
+
+    a,
+    .link {
+        color: var(--color-action, LinkText);
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+        text-underline-offset: 0.2em;
+    }
+
+    button,
+    select,
+    textarea,
+    [type="search"],
+    [type="text"] {
+        max-inline-size: 100%;
+        padding: var(--space-8, 0.5rem);
+        font: inherit;
+        font-size: var(--font-size-14, 0.875rem);
+        color: var(--color-ink, CanvasText);
+        background: var(--color-paper, Canvas);
+        border: 1px solid var(--color-edge, GrayText);
+        border-radius: var(--radius-6, 0.375rem);
+    }
+
+    button,
+    select,
+    summary {
+        cursor: pointer;
+    }
+
+    select {
+        min-inline-size: 4.5rem;
+        min-block-size: 2.5rem;
+        padding-inline: var(--space-12, 0.75rem) var(--space-36, 2.25rem);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.5;
+        appearance: none;
+        background-image: url("../assets/disclosure.svg");
+        background-repeat: no-repeat;
+        background-position: right var(--space-12, 0.75rem) center;
+        background-size: 0.75rem 0.5rem;
+        border-color: color-mix(
+            in srgb,
+            var(--color-muted, GrayText) 45%,
+            var(--color-paper, Canvas)
+        );
+    }
+
+    @media (forced-colors: none) {
+        [type="checkbox"] {
+            display: inline-grid;
+            flex-shrink: 0;
+            place-content: center;
+            inline-size: 1.125rem;
+            block-size: 1.125rem;
+            margin: 0 var(--space-4, 0.25rem) 0 0;
+            vertical-align: middle;
+            appearance: none;
+            cursor: pointer;
+            background: var(--color-paper, Canvas);
+            border: 1px solid var(--color-muted, GrayText);
+            border-radius: var(--radius-4, 0.25rem);
+        }
+
+        [type="checkbox"]:checked {
+            background: var(--color-action, LinkText);
+            border-color: var(--color-action, LinkText);
+        }
+
+        [type="checkbox"]:checked::before {
+            inline-size: 0.5rem;
+            block-size: 0.25rem;
+            content: "";
+            border-block-end: 2px solid var(--color-paper, Canvas);
+            border-inline-start: 2px solid var(--color-paper, Canvas);
+            transform: translateY(-0.0625rem) rotate(-45deg);
+        }
+    }
+
+    @media (forced-colors: active) {
+        select {
+            appearance: auto;
+            background-image: none;
+            background-repeat: no-repeat;
+        }
+    }
+
+    option {
+        padding: var(--space-8, 0.5rem) var(--space-12, 0.75rem);
+        color: var(--color-ink, CanvasText);
+        background: var(--color-paper, Canvas);
+    }
+
+    option:checked {
+        font-weight: 600;
+        color: var(--color-action, LinkText);
+        background: var(--color-wash, Highlight);
+    }
+
+    :where(button):focus-visible,
+    [aria-pressed="true"] {
+        color: var(--color-ink, CanvasText);
+        background: var(--color-wash, Highlight);
+        border-color: var(--color-action, LinkText);
+    }
+
+    @media (hover: hover) {
+        select:enabled:hover,
+        select:enabled:focus-visible,
+        button:enabled:hover,
+        button:enabled:focus-visible {
+            border-color: var(--color-action, LinkText);
+        }
+    }
+
+    .primary {
+        font-weight: 600;
+        color: var(--color-paper, Canvas);
+        background: var(--color-action, LinkText);
+        border-color: transparent;
+    }
+
+    [type="checkbox"]:disabled,
+    select:disabled,
+    button:disabled,
+    [aria-disabled="true"] {
+        cursor: default;
+        opacity: 0.55;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-action, LinkText);
+        outline-offset: 0.125rem;
+    }
+
+    .plain,
+    .link,
+    summary {
+        padding: var(--space-4, 0.25rem) 0;
+        font-size: var(--font-size-14, 0.875rem);
+        color: var(--color-action, LinkText);
+        border: none;
+    }
+
+    @media (hover: hover) {
+        a:hover,
+        a:focus-visible,
+        .link:hover,
+        .link:focus-visible {
+            text-decoration-color: currentcolor;
+        }
+    }
+
+    hr {
+        margin: var(--space-16, 1rem) 0;
+        border: none;
+        border-block-start: 1px solid var(--color-edge, GrayText);
+    }
+
+    .weight {
+        display: grid;
+        grid-template-columns: minmax(4.375rem, 24%) minmax(0, 1fr) 5rem;
+        gap: var(--space-8, 0.5rem);
+        align-items: center;
+        padding: var(--space-4, 0.25rem);
+        font-size: var(--font-size-14, 0.875rem);
+        text-align: end;
+    }
+
+    .weight:focus-visible {
+        background: var(--color-wash, Highlight);
+    }
+
+    @media (hover: hover) {
+        .weight:hover {
+            background: var(--color-wash, Highlight);
+        }
+    }
+}

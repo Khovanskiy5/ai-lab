@@ -1,0 +1,126 @@
+@font-face {
+    font-family: "Golos Text";
+    font-style: normal;
+    font-weight: 400 700;
+    src: url("../assets/fonts/golos-text.woff2") format("woff2");
+    font-display: swap;
+}
+
+@layer tokens {
+    :root {
+        color-scheme: light;
+
+        --font-body: "Golos Text", system-ui, sans-serif;
+        --font-mono: "SF Mono", menlo, consolas, monospace;
+        --size-baseline: 0%;
+        --z-sticky: 1;
+        --z-popover: 2;
+        --color-series-a: var(--color-bar, Highlight);
+        --color-series-b: color(srgb 0.957 0.447 0.188);
+        --color-negative: color(srgb 0.925 0.275 0.278);
+        --color-positive: var(--color-bar, Highlight);
+        --color-zero: color(srgb 0.937 0.937 0.937);
+        --space-negative-8: -0.5rem;
+        --space-negative-16: -1rem;
+        --shadow-button: inset 0 0 0 1px var(--color-action, LinkText);
+        --shadow-sticky: 0 0.1875rem 0.625rem color(srgb 0 0 0 / 4%);
+        --font-size-14: 0.875rem;
+        --font-size-15: 0.9375rem;
+        --font-size-16: 1rem;
+        --font-size-17: 1.0625rem;
+        --font-size-18: 1.125rem;
+        --font-size-19: 1.1875rem;
+        --font-size-20: 1.25rem;
+        --font-size-21: 1.3125rem;
+        --font-size-22: 1.375rem;
+        --font-size-24: 1.5rem;
+        --font-size-26: 1.625rem;
+        --font-size-30: 1.875rem;
+        --font-size-46: 2.875rem;
+        --radius-10: 0.625rem;
+        --radius-12: 0.75rem;
+        --radius-14: 0.875rem;
+        --radius-18: 1.125rem;
+        --radius-4: 0.25rem;
+        --radius-5: 0.3125rem;
+        --radius-6: 0.375rem;
+        --radius-8: 0.5rem;
+        --radius-9: 0.5625rem;
+        --space-1: 0.0625rem;
+        --space-10: 0.625rem;
+        --space-12: 0.75rem;
+        --space-14: 0.875rem;
+        --space-16: 1rem;
+        --space-2: 0.125rem;
+        --space-20: 1.25rem;
+        --space-24: 1.5rem;
+        --space-32: 2rem;
+        --space-4: 0.25rem;
+        --space-5: 0.3125rem;
+        --space-6: 0.375rem;
+        --space-64: 4rem;
+        --space-7: 0.4375rem;
+        --space-8: 0.5rem;
+        --color-paper: oklch(100% 0 0deg);
+        --color-ink: oklch(19.1% 0.009 264.3deg);
+        --color-muted: oklch(50.8% 0.021 261.3deg);
+        --color-action: oklch(50.2% 0.174 257.4deg);
+        --color-edge: oklch(92.1% 0.008 260.7deg);
+        --color-bg: oklch(96.9% 0.005 258.3deg);
+        --color-wash: color-mix(
+            in srgb,
+            var(--color-action, LinkText) 10%,
+            var(--color-paper, Canvas)
+        );
+        --color-bar: color(srgb 0.1451 0.4902 0.878);
+        --color-terminal: oklch(23.5% 0.012 264.3deg);
+        --color-terminal-ink: oklch(96.4% 0.003 264.5deg);
+        --color-terminal-dim: oklch(84.5% 0.009 264.5deg);
+        --color-terminal-field: oklch(36% 0.013 267.2deg);
+        --color-prompt: oklch(70.8% 0.185 28deg);
+        --color-path: oklch(78.1% 0.111 261.1deg);
+        --color-online: oklch(78.2% 0.146 154.5deg);
+        --color-accent: oklch(58.8% 0.223 29deg);
+        --color-level-0: oklch(90.703% 0.0434 251.52deg);
+        --color-level-1: oklch(81.8805% 0.0808 251.058deg);
+        --color-level-2: oklch(72.6647% 0.1224 251.477deg);
+        --color-level-3: oklch(63.6192% 0.1677 253.618deg);
+        --color-level-4: oklch(54.9828% 0.1617 255.828deg);
+        --color-level-5: oklch(46.7808% 0.1501 257.543deg);
+        --color-level-6: oklch(37.0345% 0.1209 258.085deg);
+        --color-dropout: oklch(65.6559% 0.1581 53.673deg);
+        --color-decay: oklch(61.7972% 0.1176 173.931deg);
+        --color-data: oklch(64.7879% 0.136 76.1281deg);
+        --color-small: oklch(61.1503% 0.1636 349.576deg);
+        --color-large: oklch(54.9686% 0.1797 143.741deg);
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+
+        --color-series-b: color(srgb 0.906 0.4 0.141);
+        --color-negative: color(srgb 0.922 0.384 0.388);
+        --color-zero: color(srgb 0.22 0.22 0.22);
+        --color-paper: oklch(19.1% 0.011 268.1deg);
+        --color-ink: oklch(94% 0.006 264.5deg);
+        --color-muted: oklch(70.3% 0.021 260.2deg);
+        --color-action: oklch(74.3% 0.129 256.2deg);
+        --color-edge: oklch(30.4% 0.018 262.2deg);
+        --color-bg: oklch(23.4% 0.015 261.6deg);
+        --color-bar: color(srgb 0.2 0.549 0.929);
+        --color-terminal: oklch(15.5% 0.007 271deg);
+        --color-accent: oklch(66.8% 0.219 28.6deg);
+        --color-level-0: oklch(37.0345% 0.1209 258.085deg);
+        --color-level-1: oklch(46.7808% 0.1501 257.543deg);
+        --color-level-2: oklch(54.9828% 0.1617 255.828deg);
+        --color-level-3: oklch(63.6192% 0.1677 253.618deg);
+        --color-level-4: oklch(72.6647% 0.1224 251.477deg);
+        --color-level-5: oklch(81.8805% 0.0808 251.058deg);
+        --color-level-6: oklch(90.703% 0.0434 251.52deg);
+        --color-dropout: oklch(69.8245% 0.1626 57.1317deg);
+        --color-decay: oklch(65.2044% 0.1255 172.723deg);
+        --color-data: oklch(69.7678% 0.1464 74.7798deg);
+        --color-small: oklch(64.0835% 0.1919 358.408deg);
+        --color-large: oklch(64.6853% 0.2086 143.783deg);
+    }
+}

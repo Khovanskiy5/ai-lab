@@ -1,0 +1,8 @@
+@layer components {
+    .readout {
+        padding: var(--space-12, 0.75rem);
+        margin-block-start: var(--space-12, 0.75rem);
+        background: var(--color-bg, Canvas);
+        border-radius: var(--radius-10, 0.625rem);
+    }
+}

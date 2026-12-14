@@ -1,0 +1,41 @@
+@layer components {
+    @layer components {
+        .dropout,
+        .decay,
+        .data,
+        .small,
+        .large {
+            color: var(--color-variant, currentcolor);
+        }
+
+        .dropout {
+            --color-variant: var(--color-dropout, currentcolor);
+
+            stroke-dasharray: 10 4;
+        }
+
+        .decay {
+            --color-variant: var(--color-decay, currentcolor);
+
+            stroke-dasharray: 4 3;
+        }
+
+        .data {
+            --color-variant: var(--color-data, currentcolor);
+
+            stroke-dasharray: 14 3 3 3;
+        }
+
+        .small {
+            --color-variant: var(--color-small, currentcolor);
+
+            stroke-dasharray: 2 3;
+        }
+
+        .large {
+            --color-variant: var(--color-large, currentcolor);
+
+            stroke-dasharray: 16 4;
+        }
+    }
+}

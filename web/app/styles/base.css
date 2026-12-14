@@ -1,0 +1,138 @@
+@layer base {
+    main {
+        padding: 0 var(--space-16, 1rem) var(--space-64, 4rem);
+    }
+
+    p {
+        max-inline-size: 86ch;
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-8, 0.5rem);
+        align-items: center;
+    }
+
+    .between,
+    .pair {
+        justify-content: space-between;
+    }
+
+    header,
+    .status,
+    small,
+    p,
+    label {
+        font-size: var(--font-size-14, 0.875rem);
+        color: var(--color-muted, GrayText);
+    }
+
+    h1,
+    h2,
+    h3 {
+        margin: 0;
+        line-height: 1.25;
+        color: var(--color-ink, CanvasText);
+        letter-spacing: -0.025em;
+    }
+
+    h1 {
+        font-size: var(--font-size-26, 1.625rem);
+    }
+
+    h2 {
+        font-size: var(--font-size-21, 1.3125rem);
+    }
+
+    h3 {
+        font-size: var(--font-size-17, 1.0625rem);
+    }
+
+    h1 span {
+        font-size: var(--font-size-20, 1.25rem);
+        font-weight: 400;
+        color: var(--color-muted, GrayText);
+    }
+
+    section {
+        min-inline-size: 0;
+        padding: var(--space-16, 1rem);
+        margin-block-start: var(--space-12, 0.75rem);
+        background: var(--color-paper, Canvas);
+        border: 1px solid var(--color-edge, GrayText);
+        border-radius: var(--radius-8, 0.5rem);
+    }
+
+    textarea {
+        display: block;
+        inline-size: 100%;
+        margin: var(--space-8, 0.5rem) 0;
+        font-size: var(--font-size-18, 1.125rem);
+        background: var(--color-bg, Canvas);
+    }
+
+    mark,
+    code,
+    .compare {
+        padding: 0 var(--space-4, 0.25rem);
+        color: var(--color-ink, CanvasText);
+        background: var(--color-wash, Highlight);
+        border-radius: var(--radius-5, 0.3125rem);
+    }
+
+    code {
+        font-size: var(--font-size-14, 0.875rem);
+        white-space: pre-wrap;
+    }
+
+    .sentence {
+        margin: var(--space-8, 0.5rem) 0;
+        font-size: var(--font-size-21, 1.3125rem);
+        white-space: pre-wrap;
+    }
+
+    .compare {
+        padding: var(--space-12, 0.75rem);
+        margin-block-start: var(--space-12, 0.75rem);
+    }
+
+    .compare mark {
+        font-weight: 700;
+    }
+
+    .toolbar {
+        position: sticky;
+        inset-block-start: var(--space-4, 0.25rem);
+        z-index: var(--z-sticky, 1);
+        padding: var(--space-12, 0.75rem) var(--space-16, 1rem);
+        box-shadow: var(--shadow-sticky, none);
+    }
+
+    .status {
+        margin-inline-start: auto;
+    }
+
+    .options {
+        margin: var(--space-12, 0.75rem) 0;
+    }
+
+    [type="number"] {
+        inline-size: 5.625rem;
+        max-inline-size: 100%;
+        min-block-size: 2.5rem;
+        padding: var(--space-8, 0.5rem);
+        font: inherit;
+        color: var(--color-ink, CanvasText);
+        background: var(--color-paper, Canvas);
+        border: 1px solid
+            color-mix(in srgb, var(--color-muted, GrayText) 45%, var(--color-paper, Canvas));
+        border-radius: var(--radius-6, 0.375rem);
+    }
+
+    .transfer {
+        padding-block-start: var(--space-8, 0.5rem);
+        margin: var(--space-12, 0.75rem) 0 0;
+        border-block-start: 1px solid var(--color-edge, GrayText);
+    }
+}

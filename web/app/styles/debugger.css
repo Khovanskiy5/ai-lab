@@ -1,0 +1,130 @@
+@layer components {
+    .workspace {
+        display: grid;
+        grid-template-columns: minmax(19.0625rem, 30%) minmax(0, 1fr);
+        gap: var(--space-12, 0.75rem);
+        align-items: start;
+        scroll-margin-block-start: var(--space-64, 4rem);
+    }
+
+    .links button {
+        padding: var(--space-4, 0.25rem) 0;
+        font: inherit;
+        color: var(--color-action, LinkText);
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+        text-underline-offset: 0.2em;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .links [aria-pressed="true"] {
+        font-weight: 700;
+        color: var(--color-ink, CanvasText);
+        text-decoration: none;
+    }
+
+    .stages {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-8, 0.5rem);
+        margin: var(--space-12, 0.75rem) 0;
+    }
+
+    .stage {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4, 0.25rem);
+        padding: var(--space-12, 0.75rem);
+        border: 1px solid var(--color-edge, GrayText);
+        border-radius: var(--radius-9, 0.5625rem);
+    }
+
+    .stage small {
+        font-size: var(--font-size-14, 0.875rem);
+    }
+
+    .stage strong {
+        font-size: var(--font-size-22, 1.375rem);
+    }
+
+    .stage > code {
+        max-block-size: 4.7em;
+        overflow: auto;
+    }
+
+    .pair {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4, 0.25rem);
+        align-items: start;
+        font-size: var(--font-size-14, 0.875rem);
+    }
+
+    .pair span,
+    .weight span {
+        white-space: nowrap;
+    }
+
+    li,
+    details {
+        margin: var(--space-8, 0.5rem) 0;
+    }
+
+    .weights {
+        max-block-size: 16.25rem;
+        overflow: auto;
+    }
+
+    .weight code {
+        text-align: start;
+    }
+
+    .weight svg {
+        background: var(--color-bg, Canvas);
+    }
+
+    .modes {
+        margin-block: var(--space-8, 0.5rem);
+    }
+
+    @media (width <= 58.75rem) {
+        .workspace {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+        }
+    }
+
+    @media (width <= 38.75rem) {
+        section,
+        .toolbar {
+            padding: var(--space-12, 0.75rem);
+        }
+
+        .stages {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .status {
+            margin-inline-start: 0;
+        }
+
+        .toolbar {
+            position: static;
+        }
+    }
+
+    @media print, (forced-colors: active) {
+        .weight rect {
+            fill: currentcolor;
+        }
+    }
+
+    @media (hover: hover) {
+        .links button:hover,
+        .links button:focus-visible {
+            text-decoration-color: currentcolor;
+        }
+    }
+}

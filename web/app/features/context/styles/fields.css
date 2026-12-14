@@ -1,0 +1,21 @@
+@layer components {
+    .inputs {
+        align-items: end;
+    }
+
+    .inputs label {
+        display: grid;
+        gap: var(--space-5, 0.3125rem);
+    }
+
+    .phrase {
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding: var(--space-8, 0.5rem);
+        font: inherit;
+        color: var(--color-ink, CanvasText);
+        background: var(--color-bg, Canvas);
+        border: 1px solid var(--color-edge, GrayText);
+        border-radius: var(--radius-8, 0.5rem);
+    }
+}

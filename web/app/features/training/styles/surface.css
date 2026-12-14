@@ -1,0 +1,55 @@
+@layer components {
+    @layer components {
+        .tone-0 {
+            --color-tone: var(--color-level-0, currentcolor);
+            --size-stripe: 10px;
+        }
+
+        .tone-1 {
+            --color-tone: var(--color-level-1, currentcolor);
+            --size-stripe: 9px;
+        }
+
+        .tone-2 {
+            --color-tone: var(--color-level-2, currentcolor);
+            --size-stripe: 8px;
+        }
+
+        .tone-3 {
+            --color-tone: var(--color-level-3, currentcolor);
+            --size-stripe: 7px;
+        }
+
+        .tone-4 {
+            --color-tone: var(--color-level-4, currentcolor);
+            --size-stripe: 6px;
+        }
+
+        .tone-5 {
+            --color-tone: var(--color-level-5, currentcolor);
+            --size-stripe: 5px;
+        }
+
+        .tone-6 {
+            --color-tone: var(--color-level-6, currentcolor);
+            --size-stripe: 4px;
+        }
+
+        .heat-scroll {
+            --space-gutter: 0.25rem;
+
+            padding: var(--space-gutter, 0.25rem);
+            overflow-x: auto;
+        }
+
+        .heat {
+            --space-grid: 0.375rem;
+
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: var(--space-grid, 0.5rem);
+            min-inline-size: min(100%, 16.5rem);
+            max-inline-size: 21.125rem;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+@layer components {
+    .grow {
+        flex: 1;
+        min-inline-size: min(14.375rem, 100%);
+    }
+
+    [type="range"] {
+        flex: 1;
+        min-inline-size: 5rem;
+        max-inline-size: 100%;
+        min-block-size: 2rem;
+    }
+}

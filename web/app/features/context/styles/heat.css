@@ -1,0 +1,66 @@
+@layer components {
+    .heat th,
+    .heat td {
+        padding: var(--space-1, 0.0625rem);
+        text-align: center;
+        border: 0;
+    }
+
+    .heat th:first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        padding-inline-end: var(--space-10, 0.625rem);
+        background: var(--color-paper, Canvas);
+    }
+
+    .heat thead th:first-child {
+        z-index: var(--z-popover, 2);
+    }
+
+    .preview {
+        min-block-size: 3.5em;
+        font-size: var(--font-size-14, 0.875rem);
+        color: var(--color-muted, GrayText);
+    }
+
+    .preview b {
+        color: var(--color-ink, CanvasText);
+    }
+
+    .scale {
+        margin: var(--space-10, 0.625rem) 0;
+        font-size: var(--font-size-14, 0.875rem);
+    }
+
+    .midpoint {
+        flex: 1;
+        max-inline-size: 14.375rem;
+    }
+
+    .midpoint::before,
+    .midpoint::after {
+        flex: 1;
+        max-inline-size: 6.25rem;
+        block-size: 0.625rem;
+        content: "";
+        background: linear-gradient(
+            90deg,
+            var(--color-negative, LinkText),
+            var(--color-zero, Canvas)
+        );
+    }
+
+    .midpoint::after {
+        background: linear-gradient(
+            90deg,
+            var(--color-zero, Canvas),
+            var(--color-positive, Highlight)
+        );
+    }
+
+    @media (forced-colors: active), print {
+        .scale {
+            display: none;
+        }
+    }
+}

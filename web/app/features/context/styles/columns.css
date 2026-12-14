@@ -1,0 +1,13 @@
+@layer components {
+    .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-20, 1.25rem);
+    }
+
+    @media (width <= 51.25rem) {
+        .columns {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
